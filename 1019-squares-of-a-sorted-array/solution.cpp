@@ -1,10 +1,28 @@
 class Solution {
 public:
     vector<int> sortedSquares(vector<int>& nums) {
-        for(int i =0;i<nums.size();i++){
-            nums[i]=pow(nums[i],2);
+        int n = nums.size();
+        int left = 0;
+        int right = n - 1;
+        int pos = n - 1;
+
+        vector<int> arr(n, 0);
+
+        while (left <= right) {
+            int x = nums[left] * nums[left];
+            int y = nums[right] * nums[right];
+
+            if (x >= y) {
+                arr[pos] = x;
+                left++;
+            } else {
+                arr[pos] = y;
+                right--;
+            }
+
+            pos--;
         }
-        sort(nums.begin(),nums.end());
-        return nums;
+
+        return arr;
     }
 };
